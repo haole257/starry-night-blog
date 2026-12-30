@@ -1,0 +1,6 @@
+blog-src/node_modules/
+blog-src/public/
+blog-src/.deploy_git/
+.DS_Store
+Thumbs.db
+*.log
