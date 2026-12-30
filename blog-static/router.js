@@ -114,7 +114,17 @@
     document.documentElement.classList.remove('modal-open');
   }
 
+  function closeMusicPanel() {
+    if (window.closeMusicPanel) window.closeMusicPanel();
+    else {
+      var panel = document.getElementById('musicPanel');
+      if (panel) panel.classList.remove('open');
+    }
+  }
+
   function navigate(url, push) {
+    // 点击站内链接或浏览器前进/后退时，音乐面板自动缩回，但不停止播放
+    closeMusicPanel();
     if (navigating) return;
     navigating = true;
     fetch(url, { headers: { 'X-Requested-With': 'spa' }, credentials: 'same-origin' })

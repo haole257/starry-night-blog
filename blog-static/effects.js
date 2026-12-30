@@ -161,6 +161,11 @@
       audio.currentTime = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * audio.duration;
     });
 
+    // 收起面板但保留播放状态（供站内切换页面时调用）
+    window.closeMusicPanel = function () {
+      panel.classList.remove('open');
+    };
+
     // 只负责开合面板，不会暂停音乐
     window.toggleMusic = function () {
       var open = !panel.classList.contains('open');
